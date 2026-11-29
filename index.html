@@ -3,85 +3,183 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BET.97 DEMO</title>
-<link rel="manifest" href="manifest.json">
+<title>BET.97 - 60 JOGOS DEMO</title>
 <style>
-*{box-sizing:border-box;margin:0}body{background:#05050e;color:#fff;font-family:Arial;padding-bottom:80px}
-.aviso{background:#ffcc00;color:#000;text-align:center;font-size:11px;font-weight:800;padding:6px;line-height:1.3}
-.topo{background:#080818;display:flex;justify-content:space-between;align-items:center;padding:8px 8px;border-bottom:1px solid #222;gap:6px}
-.logo{font-size:22px;font-weight:900;color:#ffcc00;white-space:nowrap}.logo span{color:#fff}
-.direita{display:flex;gap:5px;align-items:center;flex-shrink:0}
-.saldo{background:#1c1c2e;border:1px solid #333;padding:6px 8px;border-radius:20px;font-weight:900;font-size:12px;white-space:nowrap}
-.btnMoeda{background:#00e676;color:#000;font-weight:900;border:none;padding:7px 10px;border-radius:20px;font-size:11px;cursor:pointer;white-space:nowrap}
+*{box-sizing:border-box;margin:0}body{background:#05050e;color:#fff;font-family:Arial;padding-bottom:90px}
+.aviso{background:#ffcc00;color:#000;text-align:center;font-size:11px;font-weight:800;padding:6px}
+.topo{background:#080818;display:flex;justify-content:space-between;align-items:center;padding:8px;border-bottom:1px solid #222}
+.logo{font-size:24px;font-weight:900;color:#ffcc00}.logo span{color:#fff}
+.direita{display:flex;gap:5px;align-items:center}
+.saldo{background:#1c1c2e;border:1px solid #333;padding:6px 10px;border-radius:20px;font-weight:900;font-size:13px}
+.btnMoeda{background:#00e676;color:#000;font-weight:900;border:none;padding:8px 12px;border-radius:20px;font-size:12px}
 .banner{margin:10px;background:linear-gradient(90deg,#ffb800,#ff2d00,#8a00ff);border-radius:16px;padding:14px;text-align:center}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:11px}
-.card{background:#111122;border-radius:16px;overflow:hidden;border:1px solid #23233a;cursor:pointer;text-align:center}
-.card .art{height:90px;display:flex;align-items:center;justify-content:center;font-size:52px;position:relative}
-.card .nome{font-size:11px;font-weight:800;padding:6px 2px}
-.card .prov{font-size:10px;color:#888;padding-bottom:7px}
-.barraApp{position:fixed;bottom:10px;left:10px;right:10px;z-index:100;background:#111;border:1px solid #ffcc00;border-radius:16px;padding:10px;display:flex;justify-content:space-between;align-items:center}
-.jogoTela{display:none;max-width:430px;margin:auto;padding:10px;text-align:center}
-.jogoTela.ativo{display:block}
-.maquina{border-radius:20px;padding:12px;border:3px solid #ffe27a}
-.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;border-radius:14px;padding:8px;margin-top:8px}
-.coluna{background:linear-gradient(180deg,#fffbe6,#ffe9a8);border-radius:10px;height:180px;overflow:hidden}
-.sim{height:60px;display:flex;align-items:center;justify-content:center;font-size:46px}
+.cats{padding:8px;display:flex;gap:6px;overflow-x:auto;white-space:nowrap}
+.cats span{background:#1a1a2e;border:1px solid #333;padding:7px 12px;border-radius:20px;font-size:12px}
+.cats span.sel{background:#ffcc00;color:#000;font-weight:900}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px}
+.card{background:#111122;border-radius:14px;overflow:hidden;border:1px solid #23233a;text-align:center}
+.card .art{height:82px;display:flex;align-items:center;justify-content:center;font-size:50px;position:relative}
+.card .hot{position:absolute;top:4px;left:4px;background:#ff1744;color:#fff;font-size:8px;padding:2px 5px;border-radius:10px;font-weight:900}
+.card .nome{font-size:10px;font-weight:800;padding:5px 2px 1px;line-height:1.1;min-height:24px}
+.card .prov{font-size:9px;color:#888;padding-bottom:6px}
+.barraApp{position:fixed;bottom:10px;left:10px;right:10px;background:#111;border:1px solid #ffcc00;border-radius:16px;padding:10px;display:flex;justify-content:space-between;align-items:center;z-index:99}
+#telaJogo{display:none;max-width:430px;margin:auto;padding:10px;text-align:center}
+#telaJogo.ativo{display:block}
+.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;border-radius:14px;padding:8px;margin-top:8px;background:#6d0000}
+.coluna{background:#ffe9a8;border-radius:10px;height:170px;overflow:hidden}
+.sim{height:56px;display:flex;align-items:center;justify-content:center;font-size:44px}
 .btnGirar{width:92%;padding:16px;font-size:20px;font-weight:900;background:#00e676;border:3px solid #fff;border-radius:50px;color:#000;margin:10px}
+.tituloSecao{padding:12px 12px 2px;font-weight:900;color:#ffcc00;font-size:14px}
 </style>
 </head>
 <body>
-<div class="aviso">⚠️ BET.97 - DEMONSTRAÇÃO • MOEDAS VIRTUAIS • SEM DINHEIRO REAL • +18</div>
-<div class="topo"><div class="logo">BET<span>.97</span></div><div class="direita"><div class="saldo">🪙 <span id="saldo">1000.00</span></div><button class="btnMoeda" onclick="addMoeda()">+ MOEDAS</button></div></div>
+<div class="aviso">⚠️ BET.97 - DEMONSTRAÇÃO • 60 JOGOS • MOEDAS VIRTUAIS • SEM DINHEIRO REAL • +18</div>
+<div class="topo"><div class="logo">BET<span>.97</span></div><div class="direita"><div class="saldo">🪙 <span id="saldo">1000.00</span></div><button class="btnMoeda" onclick="saldo+=50;document.getElementById('saldo').innerText=saldo.toFixed(2)">+ MOEDAS</button></div></div>
 
 <div id="home">
-<div class="banner"><b>BET.97 - SÃO BORJA - DEMO</b><br><span style="font-size:12px">32 jogos • Big Win</span></div>
-<div class="grid" id="grid"></div>
-<div style="text-align:center;color:#777;font-size:11px;padding:10px">DEMO • Sem dinheiro real • +18 • CVV 188</div>
+<div class="banner"><b>BET.97 - SÃO BORJA - 60 JOGOS DEMO</b><br><span style="font-size:12px">Igual Bet original • 2.314 online agora</span></div>
+<div class="cats"><span class="sel">🔥 Todos 60</span><span>🐯 Fortune</span><span>⚡ Pragmatic</span><span>🚀 Crash</span><span>🃏 Ao Vivo</span><span>💎 97 Original</span></div>
+
+<div class="tituloSecao">🔥 EM ALTA - FORTUNE</div>
+<div class="grid">
+<div class="card" onclick="abrir('🐯','FORTUNE TIGER')"><div class="art" style="background:linear-gradient(180deg,#ffb400,#8a5a00)"><span class="hot">HOT</span>🐯</div><div class="nome">Fortune Tiger</div><div class="prov">DEMO</div></div>
+<div class="card" onclick="abrir('🐲','FORTUNE DRAGON')"><div class="art" style="background:linear-gradient(180deg,#ff3300,#7a0000)"><span class="hot">HOT</span>🐲</div><div class="nome">Fortune Dragon</div><div class="prov">DEMO</div></div>
+<div class="card" onclick="abrir('🐰','FORTUNE RABBIT')"><div class="art" style="background:linear-gradient(180deg,#ff8ac2,#8a005a)"><span class="hot">HOT</span>🐰</div><div class="nome">Fortune Rabbit</div><div class="prov">DEMO</div></div>
+<div class="card" onclick="abrir('🐂','FORTUNE OX')"><div class="art" style="background:linear-gradient(180deg,#ffcc00,#7a4a00)">🐂</div><div class="nome">Fortune Ox</div><div class="prov">DEMO</div></div>
+<div class="card" onclick="abrir('🐍','FORTUNE SNAKE')"><div class="art" style="background:linear-gradient(180deg,#00e676,#005a2a)">🐍</div><div class="nome">Fortune Snake</div><div class="prov">DEMO</div></div>
+<div class="card" onclick="abrir('🐭','FORTUNE MOUSE')"><div class="art" style="background:linear-gradient(180deg,#ccc,#555)">🐭</div><div class="nome">Fortune Mouse</div><div class="prov">DEMO</div></div>
+<div class="card" onclick="abrir('🐷','FORTUNE PIGGY')"><div class="art" style="background:linear-gradient(180deg,#ff9eb5,#8a0030)">🐷</div><div class="nome">Fortune Piggy</div><div class="prov">DEMO</div></div>
+<div class="card" onclick="abrir('🎋','FORTUNE TREE')"><div class="art" style="background:linear-gradient(180deg,#8aff00,#2a5a00)">🎋</div><div class="nome">Fortune Tree</div><div class="prov">DEMO</div></div>
+<div class="card" onclick="abrir('🧧','FORTUNE GEMS')"><div class="art" style="background:linear-gradient(180deg,#ff1744,#5a0000)">🧧</div><div class="nome">Fortune Gems</div><div class="prov">DEMO</div></div>
+<div class="card" onclick="abrir('🦁','FORTUNE LION')"><div class="art" style="background:linear-gradient(180deg,#ffb800,#7a3a00)">🦁</div><div class="nome">Fortune Lion</div><div class="prov">DEMO</div></div>
+<div class="card" onclick="abrir('🐒','FORTUNE MONKEY')"><div class="art" style="background:linear-gradient(180deg,#ff8a00,#5a2a00)">🐒</div><div class="nome">Fortune Monkey</div><div class="prov">DEMO</div></div>
+<div class="card" onclick="abrir('🦅','FORTUNE EAGLE')"><div class="art" style="background:linear-gradient(180deg,#00c8ff,#003a4a)">🦅</div><div class="nome">Fortune Eagle</div><div class="prov">DEMO</div></div>
 </div>
 
-<div id="telaJogo" class="jogoTela">
-<button onclick="voltar()" style="background:#222;color:#fff;border:1px solid #444;border-radius:20px;padding:8px 16px">← Voltar</button>
-<div id="maquinaBox" class="maquina" style="background:linear-gradient(180deg,#ffb400,#8a5a00);margin-top:10px">
+<div class="tituloSecao">⚡ PRAGMATIC PLAY</div>
+<div class="grid">
+<div class="card" onclick="abrir('⚡','GATES OF OLYMPUS')"><div class="art" style="background:linear-gradient(180deg,#ffe27a,#5a3a00)"><span class="hot">HOT</span>⚡</div><div class="nome">Gates Olympus</div><div class="prov">DEMO</div></div>
+<div class="card" onclick="abrir('🍬','SWEET BONANZA')"><div class="art" style="background:linear-gradient(180deg,#ff6ad5,#7a00ff)"><span class="hot">HOT</span>🍬</div><div class="nome">Sweet Bonanza</div><div class="prov">DEMO</div></div>
+<div class="card" onclick="abrir('🍭','SUGAR RUSH')"><div class="art" style="background:linear-gradient(180deg,#ff8ac2,#ff00aa)">🍭</div><div class="nome">Sugar Rush</div><div class="prov">DEMO</div></div>
+<div class="card" onclick="abrir('👑','GATES HADES')"><div class="art" style="background:linear-gradient(180deg,#444,#000)">👑</div><div class="nome">Gates Hades</div><div class="prov">DEMO</div></div>
+<div class="card" onclick="abrir('💎','GEMS BONANZA')"><div class="art" style="background:linear-gradient(180deg,#00c8ff,#003a4a)">💎</div><div class="nome">Gems Bonanza</div><div class="prov">DEMO</div></div>
+<div class="card" onclick="abrir('🐺','WOLF GOLD')"><div class="art" style="background:linear-gradient(180deg,#ffcc00,#4a2a00)">🐺</div><div class="nome">Wolf Gold</div><div class="prov">DEMO</div></div>
+<div class="card" onclick="abrir('🍀','LEPRECHAUN')"><div class="art" style="background:linear-gradient(180deg,#00ff88,#005a2a)">🍀</div><div class="nome">Leprechaun</div><div class="prov">DEMO</div></div>
+<div class="card" onclick="abrir('🔮','STARLIGHT PRINCESS')"><div class="art" style="background:linear-gradient(180deg,#c86aff,#3a005a)">🔮</div><div class="nome">Starlight Princess</div><div class="prov">DEMO</div></div>
+<div class="card" onclick="abrir('🍉','FRUIT PARTY')"><div class="art" style="background:linear-gradient(180deg,#ff3300,#7a0000)">🍉</div><div class="nome">Fruit Party</div><div class="prov">DEMO</div></div>
+<div class="card" onclick="abrir('🏆','BIG BASS')"><div class="art" style="background:linear-gradient(180deg,#00c8ff,#002a4a)">🏆</div><div class="nome">Big Bass</div><div class="prov">DEMO</div></div>
+<div class="card" onclick="abrir('🎪','CIRCUS')"><div class="art" style="background:linear-gradient(180deg,#ff1744,#4a0000)">🎪</div><div class="nome">Circus of Horror</div><div class="prov">DEMO</div></div>
+<div class="card" onclick="abrir('🍒','FRUIT 777')"><div class="art" style="background:linear-gradient(180deg,#ff0000,#5a0000)">🍒</div><div class="nome">Fruit 777</div><div class="prov">DEMO</div></div>
+</div>
+
+<div class="tituloSecao">🚀 CRASH & RÁPIDOS</div>
+<div class="grid">
+<div class="card" onclick="abrir('🚀','AVIATOR')"><div class="art" style="background:linear-gradient(180deg,#ff3300,#4a0000)"><span class="hot">HOT</span>🚀</div><div class="nome">Aviator</div><div class="prov">DEMO</div></div>
+<div class="card" onclick="abrir('💣','MINES')"><div class="art" style="background:linear-gradient(180deg,#ffcc00,#333)"><span class="hot">HOT</span>💣</div><div class="nome">Mines</div><div class="prov">BET.97</div></div>
+<div class="card" onclick="abrir('⚫','DOUBLE BLAZE')"><div class="art" style="background:#222"><span class="hot">HOT</span>⚫</div><div class="nome">Double Blaze</div><div class="prov">BET.97</div></div>
+<div class="card" onclick="abrir('✈️','JETX')"><div class="art" style="background:linear-gradient(180deg,#222,#000)">✈️</div><div class="nome">JetX</div><div class="prov">DEMO</div></div>
+<div class="card" onclick="abrir('🛩️','SPACEMAN')"><div class="art" style="background:linear-gradient(180deg,#8a00ff,#1a003a)">🛩️</div><div class="nome">Spaceman</div><div class="prov">DEMO</div></div>
+<div class="card" onclick="abrir('🎰','CRASH 97')"><div class="art" style="background:linear-gradient(180deg,#ffcc00,#7a0000)">🎰</div><div class="nome">Crash 97</div><div class="prov">BET.97</div></div>
+<div class="card" onclick="abrir('🎲','DICE')"><div class="art" style="background:linear-gradient(180deg,#fff,#888)">🎲</div><div class="nome">Dice</div><div class="prov">BET.97</div></div>
+<div class="card" onclick="abrir('🎱','PLINKO')"><div class="art" style="background:linear-gradient(180deg,#00ff88,#003a4a)">🎱</div><div class="nome">Plinko</div><div class="prov">BET.97</div></div>
+<div class="card" onclick="abrir('💥','CRASH X')"><div class="art" style="background:linear-gradient(180deg,#ff1744,#4a0000)">💥</div><div class="nome">Crash X</div><div class="prov">DEMO</div></div>
+<div class="card" onclick="abrir('🪙','COIN FLIP')"><div class="art" style="background:linear-gradient(180deg,#ffcc00,#7a4a00)">🪙</div><div class="nome">Coin Flip</div><div class="prov">BET.97</div></div>
+<div class="card" onclick="abrir('🎯','DARTS')"><div class="art" style="background:linear-gradient(180deg,#00c8ff,#003a4a)">🎯</div><div class="nome">Darts 97</div><div class="prov">BET.97</div></div>
+<div class="card" onclick="abrir('🛸','UFO CRASH')"><div class="art" style="background:linear-gradient(180deg,#8a00ff,#1a003a)">🛸</div><div class="nome">UFO Crash</div><div class="prov">DEMO</div></div>
+</div>
+
+<div class="tituloSecao">🃏 AO VIVO & MESA</div>
+<div class="grid">
+<div class="card" onclick="abrir('🎡','ROLETA BRASIL')"><div class="art" style="background:linear-gradient(180deg,#ff1744,#4a0000)">🎡</div><div class="nome">Roleta Brasil</div><div class="prov">AO VIVO</div></div>
+<div class="card" onclick="abrir('🃏','BLACKJACK')"><div class="art" style="background:linear-gradient(180deg,#005a2a,#002a15)">🃏</div><div class="nome">Blackjack</div><div class="prov">AO VIVO</div></div>
+<div class="card" onclick="abrir('🎲','CRAZY TIME')"><div class="art" style="background:linear-gradient(180deg,#ffcc00,#ff00aa)">🎲</div><div class="nome">Crazy Time</div><div class="prov">AO VIVO</div></div>
+<div class="card" onclick="abrir('🂡','POKER 97')"><div class="art" style="background:linear-gradient(180deg,#1a1a4a,#000)">🂡</div><div class="nome">Poker 97</div><div class="prov">AO VIVO</div></div>
+<div class="card" onclick="abrir('🎱','SINUCA BET')"><div class="art" style="background:linear-gradient(180deg,#00c853,#003a15)">🎱</div><div class="nome">Sinuca Bet</div><div class="prov">AO VIVO</div></div>
+<div class="card" onclick="abrir('⚽','FUTEBOL 97')"><div class="art" style="background:linear-gradient(180deg,#00ff88,#005a2a)">⚽</div><div class="nome">Futebol 97</div><div class="prov">AO VIVO</div></div>
+</div>
+
+<div class="tituloSecao">💎 SÓ DA 97 - SÃO BORJA</div>
+<div class="grid">
+<div class="card" onclick="abrir('🦫','CAPIVARA SORTE')"><div class="art" style="background:linear-gradient(180deg,#8aff00,#2a5a00)"><span class="hot">HOT</span>🦫</div><div class="nome">Capivara Sorte</div><div class="prov">BET.97</div></div>
+<div class="card" onclick="abrir('🤠','GAUCHO SORTUDO')"><div class="art" style="background:linear-gradient(180deg,#00c8ff,#003a4a)">🤠</div><div class="nome">Gaucho Sortudo</div><div class="prov">BET.97</div></div>
+<div class="card" onclick="abrir('🐎','CAVALO OURO')"><div class="art" style="background:linear-gradient(180deg,#ffb800,#5a2a00)">🐎</div><div class="nome">Cavalo Ouro</div><div class="prov">BET.97</div></div>
+<div class="card" onclick="abrir('🧉','CHIMARRAO FORTUNE')"><div class="art" style="background:linear-gradient(180deg,#8aff00,#3a5a00)">🧉</div><div class="nome">Chimarrao Fortune</div><div class="prov">BET.97</div></div>
+<div class="card" onclick="abrir('🌾','SOJA GOLD')"><div class="art" style="background:linear-gradient(180deg,#ffe27a,#7a5a00)">🌾</div><div class="nome">Soja Gold</div><div class="prov">BET.97</div></div>
+<div class="card" onclick="abrir('🔥','CHURRASCO 97')"><div class="art" style="background:linear-gradient(180deg,#ff3300,#4a0000)">🔥</div><div class="nome">Churrasco 97</div><div class="prov">BET.97</div></div>
+<div class="card" onclick="abrir('🎣','PESCA PREMIADA')"><div class="art" style="background:linear-gradient(180deg,#00c8ff,#003a4a)">🎣</div><div class="nome">Pesca Premiada</div><div class="prov">BET.97</div></div>
+<div class="card" onclick="abrir('🌙','NOITE FRONTEIRA')"><div class="art" style="background:linear-gradient(180deg,#8a00ff,#1a003a)">🌙</div><div class="nome">Noite Fronteira</div><div class="prov">BET.97</div></div>
+<div class="card" onclick="abrir('💰','TESOURO MISSOES')"><div class="art" style="background:linear-gradient(180deg,#ffcc00,#7a4a00)">💰</div><div class="nome">Tesouro Missoes</div><div class="prov">BET.97</div></div>
+<div class="card" onclick="abrir('🍊','LARANJA OURO')"><div class="art" style="background:linear-gradient(180deg,#ff8a00,#7a2a00)">🍊</div><div class="nome">Laranja Ouro</div><div class="prov">BET.97</div></div>
+<div class="card" onclick="abrir('🚜','TRATOR GOLD')"><div class="art" style="background:linear-gradient(180deg,#ffcc00,#4a2a00)">🚜</div><div class="nome">Trator Gold</div><div class="prov">BET.97</div></div>
+<div class="card" onclick="abrir('🐮','BOI BANDIDO')"><div class="art" style="background:linear-gradient(180deg,#fff,#888)">🐮</div><div class="nome">Boi Bandido</div><div class="prov">BET.97</div></div>
+<div class="card" onclick="abrir('🏇','CORRIDA 97')"><div class="art" style="background:linear-gradient(180deg,#ff1744,#4a0000)">🏇</div><div class="nome">Corrida 97</div><div class="prov">BET.97</div></div>
+<div class="card" onclick="abrir('🎸','FANDANGO 97')"><div class="art" style="background:linear-gradient(180deg,#ff8a00,#4a0000)">🎸</div><div class="nome">Fandango 97</div><div class="prov">BET.97</div></div>
+<div class="card" onclick="abrir('🌽','MILHO MILIONARIO')"><div class="art" style="background:linear-gradient(180deg,#ffe27a,#7a5a00)">🌽</div><div class="nome">Milho Milionario</div><div class="prov">BET.97</div></div>
+<div class="card" onclick="abrir('⭐','ESTRELA FRONTEIRA')"><div class="art" style="background:linear-gradient(180deg,#ffcc00,#7a00ff)">⭐</div><div class="nome">Estrela Fronteira</div><div class="prov">BET.97</div></div>
+<div class="card" onclick="abrir('💵','PIX DA SORTE')"><div class="art" style="background:linear-gradient(180deg,#00e676,#005a2a)">💵</div><div class="nome">Pix da Sorte DEMO</div><div class="prov">BET.97</div></div>
+<div class="card" onclick="abrir('🏆','CAMPEAO BORJA')"><div class="art" style="background:linear-gradient(180deg,#ffcc00,#7a0000)">🏆</div><div class="nome">Campeao Borja</div><div class="prov">BET.97</div></div>
+</div>
+
+<div style="text-align:center;color:#777;font-size:11px;padding:12px">60 JOGOS DEMO • Sem dinheiro real • +18 • CVV 188 • São Borja RS</div>
+</div>
+
+<div id="telaJogo">
+<button onclick="document.getElementById('home').style.display='block';document.getElementById('telaJogo').classList.remove('ativo')" style="background:#222;color:#fff;border:1px solid #444;border-radius:20px;padding:8px 16px">← Voltar</button>
+<div style="background:linear-gradient(180deg,#ffb400,#8a5a00);border-radius:20px;padding:12px;border:3px solid #ffe27a;margin-top:10px">
 <div id="mascote" style="font-size:70px">🐯</div>
 <div id="nomeJogo" style="font-weight:900;font-size:20px;color:#4a0000">FORTUNE TIGER</div>
-<div class="reels" id="reelsBox" style="background:#6d0000">
-<div class="coluna"><div id="col0"></div></div>
-<div class="coluna"><div id="col1"></div></div>
-<div class="coluna"><div id="col2"></div></div>
+<div class="reels"><div class="coluna"><div id="col0"></div></div><div class="coluna"><div id="col1"></div></div><div class="coluna"><div id="col2"></div></div></div>
 </div>
-</div>
-<button class="btnGirar" id="btnGirar" onclick="girar()">GIRAR - DEMO</button>
+<button class="btnGirar" onclick="girar()">GIRAR - DEMO</button>
 <p id="msg" style="color:#ffcc00;font-weight:bold"></p>
 </div>
 
 <div class="barraApp">
-  <div><b style="color:#ffcc00;font-size:13px">📲 BET.97 APP DEMO</b><br><span style="font-size:11px;color:#aaa">Instala na tela inicial</span></div>
-  <button onclick="instalarApp()" style="background:#ffcc00;color:#000;font-weight:900;border:none;padding:10px 14px;border-radius:20px;font-size:12px">BAIXAR APP</button>
+<div><b style="color:#ffcc00;font-size:13px">📲 BET.97 APP DEMO - 60 JOGOS</b><br><span style="font-size:11px;color:#aaa">Instala na tela inicial</span></div>
+<button onclick="alert('No Chrome: 3 pontinhos > Adicionar à tela inicial > Instalar')" style="background:#ffcc00;color:#000;font-weight:900;border:none;padding:10px 14px;border-radius:20px;font-size:12px">BAIXAR APP</button>
 </div>
 
 <script>
-var saldo=1000, aposta=10;
-var jogos=[
-{id:'tigre',emoji:'🐯',nome:'Fortune Tiger',c1:'#ffb400',c2:'#8a5a00',bg:'#6d0000',simb:['🐯','🍊','💰','🧧']},
-{id:'dragao',emoji:'🐲',nome:'Fortune Dragon',c1:'#ff3300',c2:'#7a0000',bg:'#2a0000',simb:['🐲','🔥','💰','🧧']},
-{id:'coelho',emoji:'🐰',nome:'Fortune Rabbit',c1:'#ff8ac2',c2:'#8a005a',bg:'#4a0030',simb:['🐰','🥕','💰','🧧']},
-{id:'boi',emoji:'🐂',nome:'Fortune Ox',c1:'#ffcc00',c2:'#7a4a00',bg:'#2b1a00',simb:['🐂','🌾','💰','🧧']},
-{id:'zeus',emoji:'⚡',nome:'Gates Olympus',c1:'#ffe27a',c2:'#5a3a00',bg:'#1a1a4a',simb:['⚡','👑','💎','🏆']},
-{id:'doce',emoji:'🍬',nome:'Sweet Bonanza',c1:'#ff6ad5',c2:'#7a00ff',bg:'#3a005a',simb:['🍬','🍭','🍓','🍇']},
-{id:'mines',emoji:'💣',nome:'Mines',c1:'#ffcc00',c2:'#333',bg:'#111',simb:['💎','💣']},
-{id:'aviator',emoji:'🚀',nome:'Aviator',c1:'#ff3300',c2:'#4a0000',bg:'#1a0000',simb:['🚀','✈️','⭐']},
-{id:'double',emoji:'⚫',nome:'Double',c1:'#222',c2:'#000',bg:'#111',simb:['⚫','⚪','🔴']},
-{id:'capivara',emoji:'🦫',nome:'Capivara Sorte',c1:'#8aff00',c2:'#2a5a00',bg:'#1a2a00',simb:['🦫','🌿','💰','🧧']},
-{id:'gaucho',emoji:'🤠',nome:'Gaucho Sortudo',c1:'#00c8ff',c2:'#003a4a',bg:'#002a3a',simb:['🤠','🐎','💰','🧉']},
-{id:'roleta',emoji:'🎡',nome:'Roleta',c1:'#ff1744',c2:'#4a0000',bg:'#1a0000',simb:['🔴','⚫','🟢']},
-];
-var jogoAtual=jogos[0];
-function atualiza(){document.getElementById('saldo').innerText=saldo.toFixed(2);}
-function addMoeda(){saldo+=50;atualiza();alert('+50 MOEDAS DEMO adicionadas!');}
-function render(){
-var h='';
-for(var i=0;i<jogos.length;i++){var j=jogos[i];h+='<div class="card" onclick="abrir('+i+')"><div class="art" style="background:linear-gradient(180deg,'+j.c1+','+j.c2+')">'+j.emoji+'</div><div class="nome">'+j.nome+'</div><div class="prov">DEMO</div></div>';}
-document.getElementById('grid').innerHTML=h;
+var saldo=1000;
+var simbolos=['🐯','🍊','💰','🧧'];
+function abrir(emoji,nome){
+document.getElementById('home').style.display='none';
+document.getElementById('telaJogo').classList.add('ativo');
+document.getElementById('mascote').innerHTML=emoji;
+document.getElementById('nomeJogo').innerHTML=nome;
+if(emoji=='🐲') simbolos=['🐲','🔥','💰','🧧'];
+else if(emoji=='🐰') simbolos=['🐰','🥕','💰','🧧'];
+else if(emoji=='⚡') simbolos=['⚡','👑','💎','🏆'];
+else if(emoji=='🚀') simbolos=['🚀','⭐','💰','🔥'];
+else if(emoji=='💣') simbolos=['💎','💣','💰','⭐'];
+else simbolos=[emoji,'🍊','💰','🧧'];
+desenhar();
 }
-function abrir(i){jogoAtual=jogos[i];document.getElementById('home').style.display='none';document.getElementById('telaJogo').classList.add('ativo');document.getElementById('mascote').innerHTML=jogoAtual.emoji;document.getElementById('nomeJogo').innerHTML=jogoAtual.nome.toUpperCase();document.getElementById('maquinaBox').style.background='linear-gradient(180deg,'+jogoAtual.c1+','+jogoAtual.c2+')';document.getElementById('reelsBox').style.background=jogoAtual.bg;desenhar();}
-function voltar(){document.getElementById('home').style.display='block';document.getElement
+function desenhar(){
+for(var c=0;c<3;c++){
+var h='';
+for(var r=0;r<3;r++) h+='<div class="sim">'+simbolos[Math.floor(Math.random()*simbolos.length)]+'</div>';
+document.getElementById('col'+c).innerHTML=h;
+}
+}
+function girar(){
+if(saldo<10){alert('Clica em + MOEDAS');return;}
+saldo-=10;document.getElementById('saldo').innerText=saldo.toFixed(2);
+var fin=[];
+for(var i=0;i<9;i++) fin.push(simbolos[Math.floor(Math.random()*simbolos.length)]);
+if(Math.random()<0.4) fin[3]=fin[4]=fin[5]=simbolos[0];
+var s=0;
+var it=setInterval(function(){
+for(var c=0;c<3;c++){
+var h='';
+for(var r=0;r<3;r++){var k=s>14?fin[c*3+r]:simbolos[Math.floor(Math.random()*simbolos.length)];h+='<div class="sim">'+k+'</div>';}
+document.getElementById('col'+c).innerHTML=h;
+}
+s++;
+if(s>18){clearInterval(it);if(fin[3]==fin[4]&&fin[4]==fin[5]){saldo+=80;document.getElementById('saldo').innerText=saldo.toFixed(2);document.getElementById('msg').innerHTML='BIG WIN! +80 DEMO 🎉';}else{document.getElementById('msg').innerHTML='Quase!';}}
+},80);
+}
+desenhar();
+</script>
+</body>
+</html>
