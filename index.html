@@ -3,129 +3,155 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BET.97 - Demonstração</title>
+<title>BET.97 - São Borja</title>
 <style>
 *{box-sizing:border-box;margin:0}
 body{background:#05050e;color:#fff;font-family:Arial}
+.aviso{background:#ffcc00;color:#000;text-align:center;font-size:11px;font-weight:800;padding:6px}
 .topo{position:sticky;top:0;z-index:50;background:#080818;display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid #222}
 .logo{font-size:28px;font-weight:900;color:#ffcc00}.logo span{color:#fff}
 .saldo{background:#1c1c2e;border:1px solid #333;padding:7px 12px;border-radius:20px;font-weight:900}
 .btnDep{background:#00e676;color:#000;border:0;border-radius:15px;padding:8px 13px;font-weight:900}
-.avisoDemo{background:#ffcc00;color:#000;text-align:center;font-size:11px;font-weight:800;padding:6px}
-.cats{position:sticky;top:84px;z-index:40;background:#05050e;padding:8px;display:flex;gap:6px;overflow-x:auto}
+.banner{margin:10px;background:linear-gradient(90deg,#ffb800,#ff2d00,#8a00ff);border-radius:16px;padding:16px;text-align:center}
+.cats{padding:8px;display:flex;gap:6px;overflow-x:auto}
 .cats button{white-space:nowrap;padding:8px 14px;border-radius:20px;border:1px solid #2a2a3a;background:#1a1a2e;color:#fff}
 .cats button.sel{background:#ffcc00;color:#000;font-weight:900}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:11px}
-.card{background:#111122;border-radius:16px;overflow:hidden;border:1px solid #23233a;cursor:pointer}
-.card .art{height:108px;display:flex;align-items:center;justify-content:center;position:relative}
-.card .art img{width:84px;height:84px;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,0,0,.7))}
-.card .art .emoBig{font-size:62px;filter:drop-shadow(0 8px 12px rgba(0,0,0,.7))}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:11px;min-height:200px}
+.card{background:#111122;border-radius:16px;overflow:hidden;border:1px solid #23233a;cursor:pointer;text-align:center}
+.card .art{height:96px;display:flex;align-items:center;justify-content:center;font-size:58px;position:relative}
 .card .hot{position:absolute;top:6px;left:6px;background:#ff1744;color:#fff;font-size:9px;padding:3px 7px;border-radius:10px;font-weight:900}
-.card .nome{font-size:11px;font-weight:800;padding:7px 4px 1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .nome{font-size:11px;font-weight:800;padding:7px 4px 1px}
 .card .prov{font-size:10px;color:#888;padding-bottom:8px}
 .jogoTela{display:none;max-width:430px;margin:auto;padding:10px;text-align:center}
 .jogoTela.ativo{display:block}
-.maquina{border-radius:26px;padding:14px;border:3px solid #ffe27a;box-shadow:0 0 40px rgba(255,180,0,.4)}
-.maqImg{width:115px;height:115px;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.7))}
-.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-radius:16px;padding:10px;margin-top:10px;box-shadow:inset 0 0 30px rgba(0,0,0,.85)}
-.coluna{background:linear-gradient(180deg,#fffbe6,#ffe9a8);border-radius:12px;height:216px;overflow:hidden}
-.coluna.girando{filter:blur(2px)}
-.sim{height:72px;display:flex;align-items:center;justify-content:center}
-.sim img{width:58px;height:58px;object-fit:contain}
-.sim .emo{font-size:52px}
+.maquina{border-radius:26px;padding:14px;border:3px solid #ffe27a}
+.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-radius:16px;padding:10px;margin-top:10px}
+.coluna{background:linear-gradient(180deg,#fffbe6,#ffe9a8);border-radius:12px;height:210px;overflow:hidden}
+.sim{height:70px;display:flex;align-items:center;justify-content:center;font-size:52px}
 .btnGirar{width:92%;padding:18px;font-size:23px;font-weight:900;background:linear-gradient(180deg,#3aff7e,#00a344);border:3px solid #fff;border-radius:50px;color:#003300;margin:12px}
 .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:99;align-items:center;justify-content:center;flex-direction:column}
 .overlay.show{display:flex}
-.winBig{font-size:52px;font-weight:900;color:#ffcc00;text-shadow:0 0 40px #ff8800;animation:pop .35s infinite alternate}
-@keyframes pop{from{transform:scale(1)}to{transform:scale(1.13)}}
+.winBig{font-size:52px;font-weight:900;color:#ffcc00;text-shadow:0 0 40px #ff8800}
 .rodape{background:#0a0a18;border-top:1px solid #222;padding:16px;text-align:center;font-size:11px;color:#777;line-height:1.6}
 </style>
 </head>
 <body>
-<div class="avisoDemo">⚠️ BET.97 - VERSÃO DEMONSTRAÇÃO • MOEDAS VIRTUAIS • SEM DINHEIRO REAL • +18 • DIVERSÃO</div>
+<div class="aviso">⚠️ BET.97 - DEMONSTRAÇÃO • MOEDAS VIRTUAIS • SEM DINHEIRO REAL • +18</div>
 <div class="topo"><div class="logo">BET<span>.97</span></div><div style="display:flex;gap:6px;align-items:center"><div class="saldo">🪙 <span id="saldo">1000.00</span></div><button class="btnDep" onclick="saldo+=1000;atualiza()">+1000 GRÁTIS</button></div></div>
 
 <div id="home">
-<div style="margin:10px;background:linear-gradient(90deg,#ffb800,#ff2d00,#8a00ff);border-radius:16px;padding:16px;text-align:center"><b style="font-size:19px">BET.97 - SÃO BORJA - DEMO</b><br><span style="font-size:12px">32 jogos • Giro realista • Big Win • Modo Fortune</span><br><span style="font-size:11px;background:#000;color:#ffcc00;padding:4px 10px;border-radius:12px">1.847 ONLINE • DEMONSTRAÇÃO</span></div>
-<div class="cats"><button class="sel" onclick="filtrar('todos',this)">🔥 Todos 32</button><button onclick="filtrar('fortune',this)">🐯 Fortune</button><button onclick="filtrar('pragmatic',this)">⚡ Pragmatic</button><button onclick="filtrar('crash',this)">🚀 Crash</button><button onclick="filtrar('mesa',this)">🃏 Ao Vivo</button><button onclick="filtrar('original',this)">💎 97 Original</button></div>
-<div class="grid" id="grid"></div>
-<div class="rodape">
-<b style="color:#ffcc00">BET.97 - PLATAFORMA DE ENTRETENIMENTO DEMONSTRATIVA</b><br>
-Esta plataforma utiliza apenas moedas virtuais para fins de demonstração e diversão.<br>
-Não envolve apostas com dinheiro real, prêmios em dinheiro ou pagamentos.<br>
-Inspirada visualmente em jogos populares, com artes próprias.<br>
-São Borja - RS • +18 • Jogue com responsabilidade<br>
-Se precisar de ajuda: CVV 188
+<div class="banner"><b style="font-size:19px">BET.97 - SÃO BORJA - DEMO</b><br><span style="font-size:12px">32 jogos • Giro realista • Big Win</span><br><span style="font-size:11px;background:#000;color:#ffcc00;padding:4px 10px;border-radius:12px">1.847 ONLINE</span></div>
+<div class="cats">
+<button class="sel" onclick="filtrar('todos',this)">🔥 Todos 32</button>
+<button onclick="filtrar('fortune',this)">🐯 Fortune</button>
+<button onclick="filtrar('pragmatic',this)">⚡ Pragmatic</button>
+<button onclick="filtrar('crash',this)">🚀 Crash</button>
+<button onclick="filtrar('mesa',this)">🃏 Ao Vivo</button>
+<button onclick="filtrar('original',this)">💎 97 Original</button>
 </div>
+<div class="grid" id="grid"><p style="color:#fff">Carregando jogos...</p></div>
+<div class="rodape"><b style="color:#ffcc00">BET.97 - DEMONSTRAÇÃO</b><br>Moedas virtuais, sem dinheiro real.<br>São Borja - RS • +18 • CVV 188</div>
 </div>
 
 <div id="telaJogo" class="jogoTela">
-<button onclick="voltar()" style="background:#222;color:#fff;border:1px solid #444;border-radius:20px;padding:8px 16px">← Todos os 32 jogos</button>
+<button onclick="voltar()" style="background:#222;color:#fff;border:1px solid #444;border-radius:20px;padding:8px 16px">← Voltar</button>
 <div id="maquinaBox" class="maquina" style="background:linear-gradient(180deg,#ffb400,#8a5a00);margin-top:10px">
-<div id="mascoteWrap"><img id="mascoteImg" class="maqImg" src="https://cdn-icons-png.flaticon.com/512/616/616430.png"><div id="mascoteEmoji" style="font-size:86px;display:none">🐯</div></div>
-<div id="nomeJogo" style="font-weight:900;font-size:23px;color:#4a0000">FORTUNE TIGER</div>
-<div style="font-size:11px;background:#000;color:#ffcc00;display:inline-block;padding:3px 10px;border-radius:10px">DEMO • MOEDAS VIRTUAIS • RTP 97.8%</div>
+<div id="mascote" style="font-size:80px">🐯</div>
+<div id="nomeJogo" style="font-weight:900;font-size:22px;color:#4a0000">FORTUNE TIGER</div>
+<div style="font-size:11px;background:#000;color:#ffcc00;display:inline-block;padding:3px 10px;border-radius:10px">DEMO • RTP 97.8%</div>
 <div class="reels" id="reelsBox" style="background:#6d0000">
-<div class="coluna" id="coluna0"><div id="col0"></div></div>
-<div class="coluna" id="coluna1"><div id="col1"></div></div>
-<div class="coluna" id="coluna2"><div id="col2"></div></div>
+<div class="coluna"><div id="col0"></div></div>
+<div class="coluna"><div id="col1"></div></div>
+<div class="coluna"><div id="col2"></div></div>
 </div>
 </div>
-<div style="margin:10px;display:flex;gap:6px;justify-content:center"><button onclick="setAp(10)" style="padding:8px 12px;border-radius:18px;background:#ffcc00;color:#000;font-weight:900">10</button><button onclick="setAp(50)" style="padding:8px 12px;border-radius:18px;background:#1a1a2e;color:#fff;border:1px solid #333">50</button><button onclick="setAp(100)" style="padding:8px 12px;border-radius:18px;background:#1a1a2e;color:#fff;border:1px solid #333">100</button></div>
+<div style="margin:10px"><button onclick="setAp(10)" style="padding:8px 12px;border-radius:18px;background:#ffcc00;color:#000;font-weight:900">10</button> <button onclick="setAp(50)" style="padding:8px 12px;border-radius:18px;background:#1a1a2e;color:#fff;border:1px solid #333">50</button> <button onclick="setAp(100)" style="padding:8px 12px;border-radius:18px;background:#1a1a2e;color:#fff;border:1px solid #333">100</button></div>
 <div id="multAviator" style="font-size:44px;color:#ffcc00;font-weight:900;display:none">1.00x</div>
 <div id="areaExtra" style="display:none;margin:10px 0"></div>
 <button class="btnGirar" id="btnGirar" onclick="girarReal()">GIRAR</button>
 <p id="msg" style="color:#ffcc00;font-weight:bold;min-height:22px"></p>
-<p style="font-size:11px;color:#888">Modo demonstração - sem valor monetário</p>
 </div>
 
 <div class="overlay" id="overlay" onclick="this.classList.remove('show')"><div style="font-size:64px">🪙💰🪙</div><div class="winBig" id="winText">BIG WIN!</div><div id="winValor" style="font-size:28px;color:#00ff88;font-weight:900">+ 100</div><div style="margin-top:10px;background:#ffcc00;color:#000;padding:11px 26px;border-radius:20px;font-weight:900">TOCAR PRA CONTINUAR</div></div>
 
 <script>
-let saldo=1000, aposta=10, jogoAtual='tigre';
-let IMGS={tigre:'https://cdn-icons-png.flaticon.com/512/616/616430.png',dragao:'https://cdn-icons-png.flaticon.com/512/616/616434.png',coelho:'https://cdn-icons-png.flaticon.com/512/616/616408.png',boi:'https://cdn-icons-png.flaticon.com/512/616/616402.png',rato:'https://cdn-icons-png.flaticon.com/512/616/616438.png',cobra:'https://cdn-icons-png.flaticon.com/512/616/616418.png',panda:'https://cdn-icons-png.flaticon.com/512/616/616427.png',gema:'https://cdn-icons-png.flaticon.com/512/512/512677.png',zeus:'https://cdn-icons-png.flaticon.com/512/616/616433.png',doce:'https://cdn-icons-png.flaticon.com/512/616/616446.png',moeda:'https://cdn-icons-png.flaticon.com/512/616/616412.png',envelope:'https://cdn-icons-png.flaticon.com/512/616/616423.png',laranja:'https://cdn-icons-png.flaticon.com/512/616/616421.png'};
-let jogos=[
-{id:'tigre',emoji:'🐯',nome:'Fortune Tiger',cat:'fortune',prov:'Gêmeo Demo',hot:1,c1:'#ffb400',c2:'#8a5a00',bg:'#6d0000',img:IMGS.tigre,simb:['tigre','laranja','moeda','envelope']},
-{id:'tigre2',emoji:'🐯',nome:'Fortune Tiger 2',cat:'fortune',prov:'Gêmeo Demo',c1:'#ff8800',c2:'#5a0000',bg:'#4a0000',img:IMGS.tigre,simb:['tigre','laranja','moeda','envelope']},
-{id:'dragao',emoji:'🐲',nome:'Fortune Dragon',cat:'fortune',prov:'Gêmeo Demo',hot:1,c1:'#ff3300',c2:'#7a0000',bg:'#2a0000',img:IMGS.dragao,simb:['dragao','moeda','envelope','laranja']},
-{id:'coelho',emoji:'🐰',nome:'Fortune Rabbit',cat:'fortune',prov:'Gêmeo Demo',hot:1,c1:'#ff8ac2',c2:'#8a005a',bg:'#4a0030',img:IMGS.coelho,simb:['coelho','moeda','envelope','laranja']},
-{id:'boi',emoji:'🐂',nome:'Fortune Ox',cat:'fortune',prov:'Gêmeo Demo',c1:'#ffcc00',c2:'#7a4a00',bg:'#2b1a00',img:IMGS.boi,simb:['boi','moeda','envelope','laranja']},
-{id:'rato',emoji:'🐭',nome:'Fortune Mouse',cat:'fortune',prov:'Gêmeo Demo',c1:'#9ad1ff',c2:'#004a8a',bg:'#002a4a',img:IMGS.rato,simb:['rato','moeda','envelope','laranja']},
-{id:'cobra',emoji:'🐍',nome:'Fortune Snake',cat:'fortune',prov:'Gêmeo Demo',hot:1,c1:'#00ff88',c2:'#005a2a',bg:'#003a1a',img:IMGS.cobra,simb:['cobra','moeda','envelope','laranja']},
-{id:'panda',emoji:'🐼',nome:'Fortune Panda',cat:'fortune',prov:'Gêmeo Demo',c1:'#aaffaa',c2:'#2a5a2a',bg:'#1a3a1a',img:IMGS.panda,simb:['panda','moeda','envelope','laranja']},
-{id:'gema',emoji:'💎',nome:'Fortune Gems',cat:'fortune',prov:'Gêmeo Demo',c1:'#00e5ff',c2:'#003a8a',bg:'#001a4a',img:IMGS.gema,simb:['gema','moeda','envelope','laranja']},
-{id:'gema2',emoji:'💠',nome:'Fortune Gems 2',cat:'fortune',prov:'Gêmeo Demo',c1:'#7a00ff',c2:'#001a4a',bg:'#0a003a',img:IMGS.gema,simb:['gema','moeda','envelope','laranja']},
-{id:'zeus',emoji:'⚡',nome:'Gates Olympus',cat:'pragmatic',prov:'Gêmeo Demo',hot:1,c1:'#ffe27a',c2:'#5a3a00',bg:'#1a1a4a',img:IMGS.zeus,simb:['zeus','gema','moeda','envelope']},
-{id:'zeus1000',emoji:'👑',nome:'Gates 1000',cat:'pragmatic',prov:'Gêmeo Demo',c1:'#ffcc00',c2:'#4a3000',bg:'#1a1a2a',img:IMGS.zeus,simb:['zeus','gema','moeda','envelope']},
-{id:'doce',emoji:'🍬',nome:'Sweet Bonanza',cat:'pragmatic',prov:'Gêmeo Demo',hot:1,c1:'#ff6ad5',c2:'#7a00ff',bg:'#3a005a',img:IMGS.doce,simb:['doce','gema','moeda','laranja']},
-{id:'sugar',emoji:'🍩',nome:'Sugar Rush',cat:'pragmatic',prov:'Gêmeo Demo',c1:'#ff8ac2',c2:'#ff00aa',bg:'#4a003a',img:IMGS.doce,simb:['doce','gema','moeda','laranja']},
-{id:'bigbass',emoji:'🎣',nome:'Big Bass',cat:'pragmatic',prov:'Gêmeo Demo',c1:'#00c8ff',c2:'#004a7a',bg:'#002a4a',img:null,simb:['moeda','envelope']},
-{id:'mines',emoji:'💣',nome:'Mines',cat:'original',prov:'BET.97',hot:1,c1:'#ffcc00',c2:'#333',bg:'#111',img:null,simb:['gema','moeda']},
-{id:'aviator',emoji:'🚀',nome:'Aviator',cat:'crash',prov:'Gêmeo Demo',hot:1,c1:'#ff3300',c2:'#4a0000',bg:'#1a0000',img:null,simb:['moeda']},
-{id:'spaceman',emoji:'👨‍🚀',nome:'Spaceman',cat:'crash',prov:'Gêmeo Demo',c1:'#00e5ff',c2:'#001a4a',bg:'#000a2a',img:null,simb:['moeda']},
-{id:'jetx',emoji:'🛩️',nome:'JetX',cat:'crash',prov:'Gêmeo Demo',c1:'#ffcc00',c2:'#333',bg:'#111',img:null,simb:['moeda']},
-{id:'crash',emoji:'💥',nome:'Crash 97',cat:'crash',prov:'BET.97',c1:'#ff1744',c2:'#4a0000',bg:'#1a0000',img:null,simb:['moeda']},
-{id:'double',emoji:'⚫',nome:'Double Blaze',cat:'mesa',prov:'BET.97',hot:1,c1:'#222',c2:'#000',bg:'#111',img:null,simb:['moeda']},
-{id:'roleta',emoji:'🎡',nome:'Roleta Brasil',cat:'mesa',prov:'Gêmeo Demo',c1:'#ff1744',c2:'#4a0000',bg:'#1a0000',img:null,simb:['moeda']},
-{id:'crazy',emoji:'🎡',nome:'Crazy Time',cat:'mesa',prov:'Gêmeo Demo',hot:1,c1:'#ffcc00',c2:'#7a00ff',bg:'#1a003a',img:null,simb:['moeda']},
-{id:'blackjack',emoji:'🃏',nome:'Blackjack VIP',cat:'mesa',prov:'Gêmeo Demo',c1:'#00a344',c2:'#003a1a',bg:'#002a1a',img:null,simb:['moeda']},
-{id:'penalti',emoji:'⚽',nome:'Penalty 97',cat:'original',prov:'BET.97',c1:'#00e676',c2:'#004a1a',bg:'#002a1a',img:null,simb:['moeda']},
-{id:'plinko',emoji:'🎯',nome:'Plinko 97',cat:'original',prov:'BET.97',c1:'#ffcc00',c2:'#7a4a00',bg:'#1a1a00',img:null,simb:['moeda']},
-{id:'touro',emoji:'🐃',nome:'Fortune Bull',cat:'fortune',prov:'Gêmeo Demo',c1:'#ff8800',c2:'#4a2a00',bg:'#2a1a00',img:IMGS.boi,simb:['boi','moeda','envelope']},
-{id:'leao',emoji:'🦁',nome:'Fortune Lion',cat:'fortune',prov:'Gêmeo Demo',c1:'#ffcc00',c2:'#7a4a00',bg:'#2a1a00',img:IMGS.tigre,simb:['tigre','moeda','envelope']},
-{id:'capivara',emoji:'🦫',nome:'Capivara Sorte',cat:'original',prov:'BET.97 Exclusivo',hot:1,c1:'#8aff00',c2:'#2a5a00',bg:'#1a2a00',img:null,simb:['moeda','envelope']},
-{id:'churrasco',emoji:'🥩',nome:'Churrasco 97',cat:'original',prov:'BET.97 Exclusivo',c1:'#ff4400',c2:'#4a0000',bg:'#2a0000',img:null,simb:['moeda','envelope']},
-{id:'gaucho',emoji:'🤠',nome:'Gaucho Sortudo',cat:'original',prov:'BET.97 Exclusivo',c1:'#00c8ff',c2:'#003a4a',bg:'#002a3a',img:null,simb:['moeda','envelope']},
-{id:'gato',emoji:'🐱',nome:'Fortune Cat',cat:'fortune',prov:'Gêmeo Demo',c1:'#ffcc99',c2:'#8a4a00',bg:'#2a1a00',img:IMGS.coelho,simb:['coelho','moeda','envelope']},
+var saldo=1000, aposta=10, jogoAtual='tigre';
+var jogos=[
+{id:'tigre',emoji:'🐯',nome:'Fortune Tiger',cat:'fortune',prov:'Gêmeo Demo',hot:1,c1:'#ffb400',c2:'#8a5a00',bg:'#6d0000',simb:['🐯','🍊','💰','🧧']},
+{id:'tigre2',emoji:'🐯',nome:'Fortune Tiger 2',cat:'fortune',prov:'Gêmeo Demo',c1:'#ff8800',c2:'#5a0000',bg:'#4a0000',simb:['🐯','🍊','💰','🧧']},
+{id:'dragao',emoji:'🐲',nome:'Fortune Dragon',cat:'fortune',prov:'Gêmeo Demo',hot:1,c1:'#ff3300',c2:'#7a0000',bg:'#2a0000',simb:['🐲','🔥','💰','🧧']},
+{id:'coelho',emoji:'🐰',nome:'Fortune Rabbit',cat:'fortune',prov:'Gêmeo Demo',hot:1,c1:'#ff8ac2',c2:'#8a005a',bg:'#4a0030',simb:['🐰','🥕','💰','🧧']},
+{id:'boi',emoji:'🐂',nome:'Fortune Ox',cat:'fortune',prov:'Gêmeo Demo',c1:'#ffcc00',c2:'#7a4a00',bg:'#2b1a00',simb:['🐂','🌾','💰','🧧']},
+{id:'rato',emoji:'🐭',nome:'Fortune Mouse',cat:'fortune',prov:'Gêmeo Demo',c1:'#9ad1ff',c2:'#004a8a',bg:'#002a4a',simb:['🐭','🧀','💰','🧧']},
+{id:'cobra',emoji:'🐍',nome:'Fortune Snake',cat:'fortune',prov:'Gêmeo Demo',hot:1,c1:'#00ff88',c2:'#005a2a',bg:'#003a1a',simb:['🐍','🍎','💰','🧧']},
+{id:'panda',emoji:'🐼',nome:'Fortune Panda',cat:'fortune',prov:'Gêmeo Demo',c1:'#aaffaa',c2:'#2a5a2a',bg:'#1a3a1a',simb:['🐼','🎋','💰','🧧']},
+{id:'gema',emoji:'💎',nome:'Fortune Gems',cat:'fortune',prov:'Gêmeo Demo',c1:'#00e5ff',c2:'#003a8a',bg:'#001a4a',simb:['💎','🔷','💰','🧧']},
+{id:'gema2',emoji:'💠',nome:'Fortune Gems 2',cat:'fortune',prov:'Gêmeo Demo',c1:'#7a00ff',c2:'#001a4a',bg:'#0a003a',simb:['💠','💎','💰','🧧']},
+{id:'zeus',emoji:'⚡',nome:'Gates Olympus',cat:'pragmatic',prov:'Gêmeo Demo',hot:1,c1:'#ffe27a',c2:'#5a3a00',bg:'#1a1a4a',simb:['⚡','👑','💎','🏆']},
+{id:'zeus1000',emoji:'👑',nome:'Gates 1000',cat:'pragmatic',prov:'Gêmeo Demo',c1:'#ffcc00',c2:'#4a3000',bg:'#1a1a2a',simb:['👑','⚡','💎','🏆']},
+{id:'doce',emoji:'🍬',nome:'Sweet Bonanza',cat:'pragmatic',prov:'Gêmeo Demo',hot:1,c1:'#ff6ad5',c2:'#7a00ff',bg:'#3a005a',simb:['🍬','🍭','🍓','🍇']},
+{id:'sugar',emoji:'🍩',nome:'Sugar Rush',cat:'pragmatic',prov:'Gêmeo Demo',c1:'#ff8ac2',c2:'#ff00aa',bg:'#4a003a',simb:['🍩','🍬','🍭','🍓']},
+{id:'bigbass',emoji:'🎣',nome:'Big Bass',cat:'pragmatic',prov:'Gêmeo Demo',c1:'#00c8ff',c2:'#004a7a',bg:'#002a4a',simb:['🎣','🐟','💰','🦈']},
+{id:'mines',emoji:'💣',nome:'Mines',cat:'original',prov:'BET.97',hot:1,c1:'#ffcc00',c2:'#333',bg:'#111',simb:['💎','💣']},
+{id:'aviator',emoji:'🚀',nome:'Aviator',cat:'crash',prov:'Gêmeo Demo',hot:1,c1:'#ff3300',c2:'#4a0000',bg:'#1a0000',simb:['🚀']},
+{id:'spaceman',emoji:'👨‍🚀',nome:'Spaceman',cat:'crash',prov:'Gêmeo Demo',c1:'#00e5ff',c2:'#001a4a',bg:'#000a2a',simb:['👨‍🚀']},
+{id:'jetx',emoji:'🛩️',nome:'JetX',cat:'crash',prov:'Gêmeo Demo',c1:'#ffcc00',c2:'#333',bg:'#111',simb:['🛩️']},
+{id:'crash',emoji:'💥',nome:'Crash 97',cat:'crash',prov:'BET.97',c1:'#ff1744',c2:'#4a0000',bg:'#1a0000',simb:['💥']},
+{id:'double',emoji:'⚫',nome:'Double Blaze',cat:'mesa',prov:'BET.97',hot:1,c1:'#222',c2:'#000',bg:'#111',simb:['⚫','⚪','🔴']},
+{id:'roleta',emoji:'🎡',nome:'Roleta Brasil',cat:'mesa',prov:'Gêmeo Demo',c1:'#ff1744',c2:'#4a0000',bg:'#1a0000',simb:['🔴','⚫','🟢']},
+{id:'crazy',emoji:'🎡',nome:'Crazy Time',cat:'mesa',prov:'Gêmeo Demo',hot:1,c1:'#ffcc00',c2:'#7a00ff',bg:'#1a003a',simb:['🎡','🎰','💰','⭐']},
+{id:'blackjack',emoji:'🃏',nome:'Blackjack VIP',cat:'mesa',prov:'Gêmeo Demo',c1:'#00a344',c2:'#003a1a',bg:'#002a1a',simb:['🃏','♠️','♥️','♣️']},
+{id:'penalti',emoji:'⚽',nome:'Penalty 97',cat:'original',prov:'BET.97',c1:'#00e676',c2:'#004a1a',bg:'#002a1a',simb:['⚽','🥅']},
+{id:'plinko',emoji:'🎯',nome:'Plinko 97',cat:'original',prov:'BET.97',c1:'#ffcc00',c2:'#7a4a00',bg:'#1a1a00',simb:['🎯','💰']},
+{id:'touro',emoji:'🐃',nome:'Fortune Bull',cat:'fortune',prov:'Gêmeo Demo',c1:'#ff8800',c2:'#4a2a00',bg:'#2a1a00',simb:['🐃','💰','🧧','🍊']},
+{id:'leao',emoji:'🦁',nome:'Fortune Lion',cat:'fortune',prov:'Gêmeo Demo',c1:'#ffcc00',c2:'#7a4a00',bg:'#2a1a00',simb:['🦁','👑','💰','🧧']},
+{id:'capivara',emoji:'🦫',nome:'Capivara Sorte',cat:'original',prov:'BET.97',hot:1,c1:'#8aff00',c2:'#2a5a00',bg:'#1a2a00',simb:['🦫','🌿','💰','🧧']},
+{id:'churrasco',emoji:'🥩',nome:'Churrasco 97',cat:'original',prov:'BET.97',c1:'#ff4400',c2:'#4a0000',bg:'#2a0000',simb:['🥩','🔥','💰','🍺']},
+{id:'gaucho',emoji:'🤠',nome:'Gaucho Sortudo',cat:'original',prov:'BET.97',c1:'#00c8ff',c2:'#003a4a',bg:'#002a3a',simb:['🤠','🐎','💰','🧉']},
+{id:'gato',emoji:'🐱',nome:'Fortune Cat',cat:'fortune',prov:'Gêmeo Demo',c1:'#ffcc99',c2:'#8a4a00',bg:'#2a1a00',simb:['🐱','🐟','💰','🧧']},
 ];
-function imgTag(k){if(IMGS[k]) return `<img src="${IMGS[k]}">`; return `<span class="emo">💰</span>`;}
-function render(cat='todos'){let lista=jogos.filter(j=>cat=='todos'||j.cat==cat);let h='';lista.forEach(j=>{let v=j.img?`<img src="${j.img}">`:`<span class="emoBig">${j.emoji}</span>`;h+=`<div class="card" onclick="abrirJogo('${j.id}')"><div class="art" style="background:linear-gradient(180deg,${j.c1},${j.c2})">${j.hot?'<span class="hot">HOT 🔥</span>':''}${v}</div><div class="nome">${j.nome}</div><div class="prov">${j.prov} • DEMO</div></div>`;});document.getElementById('grid').innerHTML=h;}
-render();
-function filtrar(cat,btn){document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');render(cat);}
-function atualiza(){document.getElementById('saldo').innerHTML=saldo.toFixed(2);}
-function setAp(v){aposta=v;}
-function abrirJogo(id){jogoAtual=id;let j=jogos.find(x=>x.id==id);document.getElementById('home').style.display='none';document.getElementById('telaJogo').classList.add('ativo');if(j.img){document.getElementById('mascoteImg').style.display='block';document.getElementById('mascoteImg').src=j.img;document.getElementById('mascoteEmoji').style.display='none';}else{document.getElementById('mascoteImg').style.display='none';document.getElementById('mascoteEmoji').style.display='block';document.getElementById('mascoteEmoji').innerHTML=j.emoji;}document.getElementById('nomeJogo').innerHTML=j.nome.toUpperCase();document.getElementById('maquinaBox').style.background=`linear-gradient(180deg,${j.c1},${j.c2})`;document.getElementById('reelsBox').style.background=j.bg;document.getElementById('multAviator').style.display=['aviator','spaceman','jetx','crash'].includes(id)?'block':'none';document.getElementById('btnGirar').innerHTML=['aviator','spaceman','jetx','crash'].includes(id)?'🚀 APOSTAR (DEMO)':'GIRAR (DEMO)';document.getElementById('areaExtra').style.display=id=='double'||id=='mines'?'block':'none';if(id=='mines') montarMines();if(id=='double') montarDouble();desenhar(j);}
-function desenhar(j){for(let c=0;c<3;c++){let html='';for(let r=0;r<3;r++){let k=j.simb[Math.floor(Math.random()*j.simb.length)];html+=`<div class="sim">${IMGS[k]?imgTag(k):`<span class="emo">${j.emoji}</span>`}</div>`;}document.getElementById('col'+c).innerHTML=html;}}
-function voltar(){document.getElementById('home').style.display='block';document.getElementById('telaJogo').classList.remove('ativo');}
-let crashVal=1, crashTimer=null, crashOn=false;
-function girarReal(){let j=jogos.find(x=>x.id==jogoAtual);if(['aviator','spaceman','jetx','crash'].includes(jogoAtual)){if(crashOn){clearInterval(crashTimer);crashOn=false;let g=aposta*crashVal;saldo+=g;atualiza();document.getElementById('msg').innerHTML='Sacou 🪙 '+g.toFixed(2)+' DEMO';document.getElementById('btnGirar').innerHTML='🚀 APOSTAR (DEMO)';return;}if(saldo<aposta) return alert('Sem moedas demo');saldo-=aposta;atualiza();crashOn=true;crashVal=1;document.getElementById('btnGirar').innerHTML='SACAR 💰';crashTimer=setInterval(()=>{crashVal+=0.18+Math.random()*0.25;document.getElementById('multAviator').innerHTML=crashVal.toFixed(2)+'x';if(Math.random()<0.06){clearInterval(crashTimer);crashOn=false;document.getElementById('msg').innerHTML='💥 EXPLODIU! DEMO';document.getElementById('btnGirar').innerHTML='🚀 APOSTAR (DEMO)';}},280);return;}if(saldo<aposta) return alert('Sem moedas, clica +1000 GRÁTIS');saldo-=aposta;atualiza();document.getElementById('btnGirar').disabled=true;document.getElementById('btnGirar').innerHTML='GIRANDO...';document.querySelectorAll('.coluna').forEach(el=>el.classList.add('girando'));let pool=[...j.simb,...j.simb,'laranja','moeda'];let final=[];for(let i=0;i<9;i++) final.push(pool[Math.floor(Math.random()*pool.length)]);if(Math.random()<0.28) final[3]=final[4]=final[5]=j.simb[0];let steps=0;let it=setInterval(()=>{for(let c=0;c<3;c++){let html='';for(let r=0;r<3;r++){let k=steps>(12+c*5)?final[c*3+r]:pool[Math.floor(Math.random()*pool.length)];html+=`<div class="sim">${IMGS[k]?imgTag(k):`<span class="emo">${j.emoji}</span>`}</div>`;}document.getElementById('col'+c).innerHTML=html;}steps++;if(steps>24){clearInterval(it);document.querySelectorAll('.coluna').forEach(el=>el.classList.remove('girando'));document.getElementById('btnGirar').disabled=false;document.getElementById('btnGirar').innerHTML='GIRAR (DEMO)';let a=final[3],b=final[4],c=final
+function render(cat){
+if(!cat) cat='todos';
+var lista=[];
+for(var i=0;i<jogos.length;i++){ if(cat=='todos'||jogos[i].cat==cat) lista.push(jogos[i]); }
+var h='';
+for(var k=0;k<lista.length;k++){ var j=lista[k]; h+='<div class="card" onclick="abrirJogo(\''+j.id+'\')"><div class="art" style="background:linear-gradient(180deg,'+j.c1+','+j.c2+')">'+(j.hot?'<span class="hot">HOT 🔥</span>':'')+j.emoji+'</div><div class="nome">'+j.nome+'</div><div class="prov">'+j.prov+' • DEMO</div></div>'; }
+document.getElementById('grid').innerHTML=h;
+}
+function filtrar(cat,btn){ var btns=document.querySelectorAll('.cats button'); for(var i=0;i<btns.length;i++) btns[i].classList.remove('sel'); btn.classList.add('sel'); render(cat); }
+function atualiza(){ document.getElementById('saldo').innerHTML=saldo.toFixed(2); }
+function setAp(v){ aposta=v; }
+function abrirJogo(id){ jogoAtual=id; var j=null; for(var i=0;i<jogos.length;i++) if(jogos[i].id==id) j=jogos[i]; document.getElementById('home').style.display='none'; document.getElementById('telaJogo').classList.add('ativo'); document.getElementById('mascote').innerHTML=j.emoji; document.getElementById('nomeJogo').innerHTML=j.nome.toUpperCase(); document.getElementById('maquinaBox').style.background='linear-gradient(180deg,'+j.c1+','+j.c2+')'; document.getElementById('reelsBox').style.background=j.bg; document.getElementById('multAviator').style.display=(id=='aviator'||id=='spaceman'||id=='jetx'||id=='crash')?'block':'none'; document.getElementById('btnGirar').innerHTML=(id=='aviator'||id=='spaceman'||id=='jetx'||id=='crash')?'🚀 APOSTAR (DEMO)':'GIRAR'; document.getElementById('areaExtra').style.display=(id=='double'||id=='mines')?'block':'none'; if(id=='mines') montarMines(); if(id=='double') montarDouble(); desenhar(j); }
+function desenhar(j){ for(var c=0;c<3;c++){ var html=''; for(var r=0;r<3;r++){ var s=j.simb[Math.floor(Math.random()*j.simb.length)]; html+='<div class="sim">'+s+'</div>'; } document.getElementById('col'+c).innerHTML=html; } }
+function voltar(){ document.getElementById('home').style.display='block'; document.getElementById('telaJogo').classList.remove('ativo'); }
+var crashVal=1, crashTimer=null, crashOn=false;
+function girarReal(){
+var j=null; for(var i=0;i<jogos.length;i++) if(jogos[i].id==jogoAtual) j=jogos[i];
+if(jogoAtual=='aviator'||jogoAtual=='spaceman'||jogoAtual=='jetx'||jogoAtual=='crash'){
+if(crashOn){ clearInterval(crashTimer); crashOn=false; var g=aposta*crashVal; saldo+=g; atualiza(); document.getElementById('msg').innerHTML='Sacou '+g.toFixed(2); document.getElementById('btnGirar').innerHTML='🚀 APOSTAR (DEMO)'; return; }
+if(saldo<aposta) return alert('Sem moedas');
+saldo-=aposta; atualiza(); crashOn=true; crashVal=1; document.getElementById('btnGirar').innerHTML='SACAR 💰';
+crashTimer=setInterval(function(){ crashVal+=0.18+Math.random()*0.25; document.getElementById('multAviator').innerHTML=crashVal.toFixed(2)+'x'; if(Math.random()<0.06){ clearInterval(crashTimer); crashOn=false; document.getElementById('msg').innerHTML='💥 EXPLODIU!'; document.getElementById('btnGirar').innerHTML='🚀 APOSTAR (DEMO)'; } },280); return;
+}
+if(saldo<aposta) return alert('Sem moedas');
+saldo-=aposta; atualiza();
+document.getElementById('btnGirar').disabled=true; document.getElementById('btnGirar').innerHTML='GIRANDO...';
+var pool=j.simb.concat(j.simb,['🍊','💰']);
+var final=[]; for(var i=0;i<9;i++) final.push(pool[Math.floor(Math.random()*pool.length)]);
+if(Math.random()<0.28) final[3]=final[4]=final[5]=j.simb[0];
+var steps=0;
+var it=setInterval(function(){
+for(var c=0;c<3;c++){ var html=''; for(var r=0;r<3;r++){ var k=steps>(12+c*5)?final[c*3+r]:pool[Math.floor(Math.random()*pool.length)]; html+='<div class="sim">'+k+'</div>'; } document.getElementById('col'+c).innerHTML=html; }
+steps++;
+if(steps>24){ clearInterval(it); document.getElementById('btnGirar').disabled=false; document.getElementById('btnGirar').innerHTML='GIRAR'; var a=final[3],b=final[4],cc=final[5]; var ganho=0; if(a==b&&b==cc){ ganho=a==j.simb[0]?aposta*10:aposta*4; document.getElementById('winText').innerHTML='BIG WIN!'; document.getElementById('winValor').innerHTML='+ '+ganho+' DEMO'; document.getElementById('overlay').classList.add('show'); setTimeout(function(){document.getElementById('overlay').classList.remove('show')},2600); document.getElementById('msg').innerHTML='JACKPOT!'; } else if(b==j.simb[0]){ ganho=aposta; document.getElementById('msg').innerHTML='Bonus +'+ganho; } else { document.getElementById('msg').innerHTML='Quase!'; } if(ganho>0){ saldo+=ganho; atualiza(); } }
+},70);
+}
+function montarMines(){ var area=document.getElementById('areaExtra'); area.innerHTML='<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:5px" id="gridMines"></div>'; var grid=document.getElementById('gridMines'); var bp=Math.floor(Math.random()*25); for(var i=0;i<25;i++){ (function(idx){ var b=document.createElement('button'); b.style.cssText='height:42px;background:#222;border:1px solid #444;border-radius:8px;font-size:18px;color:#fff'; b.innerHTML='?'; b.onclick=function(){ if(idx==bp){ b.innerHTML='💣'; b.style.background='#ff1744'; } else { b.innerHTML='💎'; b.style.background='#00c853'; saldo+=5; atualiza(); } }; grid.appendChild(b); })(i); } }
+function montarDouble(){ var area=document.getElementById('areaExtra'); area.innerHTML='<div style="display:flex;gap:10px;justify-content:center"><button onclick="jogarDouble(\'preto\')" style="background:#111;color:#fff;border:2px solid #fff;border-radius:50%;width:60px;height:60px">⚫</button><button onclick="jogarDouble(\'branco\')" style="background:#fff;color:#000;border:2px solid #ffcc00;border-radius:50%;width:60px;height:60px">⚪</button><button onclick="jogarDouble(\'vermelho\')" style="background:#f00;color:#fff;border:2px solid #fff;border-radius:50%;width:60px;height:60px">🔴</button></div><p id="msgDouble"></p>'; }
+function jogarDouble(escolha){ if(saldo<aposta) return alert('Sem moedas'); saldo-=aposta; var cores=['preto','vermelho','preto','vermelho','branco']; var s=cores[Math.floor(Math.random()*cores.length)]; if(escolha==s){ var g=s=='branco'?aposta*14:aposta*2; saldo+=g; document.getElementById('msgDouble').innerHTML='GANHOU '+s+' +'+g; } else { document.getElementById('msgDouble').innerHTML='Deu '+s; } atualiza(); }
+render('todos');
+atualiza();
+desenhar(jogos[0]);
+</script>
+</body>
+</html>
