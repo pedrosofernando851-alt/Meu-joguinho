@@ -3,38 +3,89 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MEU JOGUINHO - São Borja</title>
+<title>CASSINO SAO BORJA - 15 JOGOS</title>
 <style>
-body{background:#111;color:#fff;font-family:Arial;text-align:center;margin:0;padding:20px}
-h1{color:#ffcc00}
-#moedas{font-size:50px;color:#ffcc00;margin:20px}
-button{padding:20px 40px;font-size:22px;background:#ffcc00;border:none;border-radius:10px;font-weight:bold;cursor:pointer}
-#ranking{background:#222;padding:15px;border-radius:10px;margin-top:20px}
+body{background:#0a0a0a;color:#fff;font-family:Arial;text-align:center;margin:0;padding:10px}
+h1{color:#ffcc00;font-size:20px}
+.saldo{background:#1a1a1a;border:2px solid #ffcc00;border-radius:15px;padding:8px;max-width:400px;margin:auto}
+#saldo{font-size:36px;color:#ffcc00;font-weight:bold}
+.menu{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin:10px 0}
+.menu button{padding:7px 8px;font-size:12px;background:#222;color:#fff;border:1px solid #444;border-radius:15px}
+.menu button.ativo{background:#ffcc00;color:#000;font-weight:bold}
+.jogo{display:none;background:#151515;border-radius:15px;padding:15px;max-width:400px;margin:auto;min-height:200px}
+.jogo.ativo{display:block}
+.btnG{padding:12px 22px;font-size:15px;background:#ffcc00;border:none;border-radius:30px;font-weight:bold;margin:4px}
+.btnG2{padding:9px 14px;font-size:13px;background:#00ff88;border:none;border-radius:20px;font-weight:bold;margin:4px}
+.slot{width:60px;height:60px;background:#fff;border-radius:10px;font-size:35px;display:flex;align-items:center;justify-content:center;border:3px solid #ffcc00}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:10px 0}
+.grid5 button{height:48px;font-size:20px;background:#2a2a2a;border:none;border-radius:8px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid3 button{height:50px;font-size:20px;background:#333;color:#fff;border:0;border-radius:8px}
 </style>
 </head>
 <body>
-<h1>🎰 MEU JOGUINHO DA SORTE 🎰</h1>
-<p>Moedas virtuais - só diversão, sem dinheiro real!</p>
-<div id="moedas">🪙 100</div>
-<button onclick="jogar()">GIRAR E GANHAR</button>
-<p id="msg">Clica pra jogar!</p>
-
-<div id="ranking">
-<h3>🏆 RANKING SÃO BORJA</h3>
-<p>1º Nélio - 500 moedas</p>
-<p>2º Você - <span id="pontos">100</span> moedas</p>
-<p>3º Visitante - 50 moedas</p>
+<h1>🎰 CASSINO SAO BORJA - 15 JOGOS 🎰</h1>
+<div class="saldo">SALDO <span id="saldo">1000</span> 🪙 <button onclick="saldo=1000;atualiza()" style="background:#333;color:#fff;border:0;border-radius:10px;padding:5px">+1000</button></div>
+<div class="menu">
+<button onclick="mostra('roleta',this)" class="ativo">🎰 Roleta</button>
+<button onclick="mostra('mines',this)">💣 Mines</button>
+<button onclick="mostra('crash',this)">🚀 Foguete</button>
+<button onclick="mostra('dado',this)">🎲 Dado</button>
+<button onclick="mostra('carta',this)">🃏 Carta</button>
+<button onclick="mostra('coroa',this)">🪙 Coroa</button>
+<button onclick="mostra('cavalo',this)">🐎 Cavalos</button>
+<button onclick="mostra('bj',this)">🃒 21</button>
+<button onclick="mostra('num',this)">🎯 Numero</button>
+<button onclick="mostra('bomba',this)">🧨 Bomba</button>
+<button onclick="mostra('plinko',this)">🎯 Plinko</button>
+<button onclick="mostra('penalti',this)">⚽ Penalti</button>
+<button onclick="mostra('pesca',this)">🎣 Pesca</button>
+<button onclick="mostra('roda',this)">🎡 Roda</button>
+<button onclick="mostra('bingo',this)">🔢 Bingo</button>
 </div>
 
+<div id="roleta" class="jogo ativo"><div style="display:flex;justify-content:center;gap:8px"><div class="slot" id="s1">🍒</div><div class="slot" id="s2">🍋</div><div class="slot" id="s3">⭐</div></div><button class="btnG" onclick="girarRoleta()">GIRAR - 10</button><p id="msgR"></p></div>
+<div id="mines" class="jogo"><button class="btnG" onclick="iniciarMines()">MINES - 20</button><div class="grid5" id="gridMines"></div><p id="msgM"></p></div>
+<div id="crash" class="jogo"><div id="foguete" style="font-size:60px">🚀</div><div id="mult" style="font-size:40px;color:#ffcc00">1.00x</div><button class="btnG" onclick="iniciarCrash()">APOSTAR 20</button><button class="btnG2" onclick="pararCrash()">PARAR!</button><p id="msgC"></p></div>
+<div id="dado" class="jogo"><div style="font-size:80px" id="dadoFace">🎲</div><button class="btnG" onclick="jogarDado('par')">PAR</button><button class="btnG" onclick="jogarDado('impar')">IMPAR</button><p id="msgD"></p></div>
+<div id="carta" class="jogo"><div>Voce: <span id="cartaVoce" style="font-size:40px">?</span> PC: <span id="cartaPC" style="font-size:40px">?</span></div><button class="btnG" onclick="jogarCarta()">Puxar - 20</button><p id="msgCarta"></p></div>
+<div id="coroa" class="jogo"><div id="moedaFace" style="font-size:80px">🪙</div><button class="btnG" onclick="jogarCoroa('cara')">CARA</button><button class="btnG" onclick="jogarCoroa('coroa')">COROA</button><p id="msgCoroa"></p></div>
+<div id="cavalo" class="jogo"><div id="pista"><div class="cavalo" id="cav1">🐎 1</div><div class="cavalo" id="cav2">🐎 2</div><div class="cavalo" id="cav3">🐎 3 Nelio</div></div><button class="btnG" onclick="apostarCavalo(1)">Cavalo 1</button><button class="btnG" onclick="apostarCavalo(2)">Cavalo 2</button><button class="btnG" onclick="apostarCavalo(3)">Cavalo 3</button><p id="msgCav"></p></div>
+<div id="bj" class="jogo"><p>Voce: <span id="bjVoce">0</span> | PC: <span id="bjPC">?</span></p><button class="btnG" onclick="iniciarBJ()">Jogar 21 - 20</button><button class="btnG2" onclick="pedirCarta()">Pedir</button><button class="btnG2" style="background:#ff5555;color:#fff" onclick="pararBJ()">Parar</button><p id="msgBJ"></p></div>
+<div id="num" class="jogo"><p>1 a 5 ganha 100!</p><button class="btnG2" onclick="jogarNum(1)">1</button><button class="btnG2" onclick="jogarNum(2)">2</button><button class="btnG2" onclick="jogarNum(3)">3</button><button class="btnG2" onclick="jogarNum(4)">4</button><button class="btnG2" onclick="jogarNum(5)">5</button><p id="msgNum"></p></div>
+<div id="bomba" class="jogo"><div class="grid3" id="gridBomba"></div><button class="btnG" onclick="iniciarBomba()">Bomba - 20</button><p id="msgBomba"></p></div>
+
+<div id="plinko" class="jogo"><div style="font-size:50px">🔴<br>🔘 🔘<br>🔘 🔘 🔘<br>💰 10 | 50 | 100 | 50 | 10</div><button class="btnG" onclick="jogarPlinko()">Jogar Plinko - 20</button><p id="msgPlinko"></p></div>
+<div id="penalti" class="jogo"><div style="font-size:60px">🥅<br>🧍</div><p>Escolhe o canto!</p><button class="btnG2" onclick="jogarPenalti(1)">Esquerda</button><button class="btnG2" onclick="jogarPenalti(2)">Meio</button><button class="btnG2" onclick="jogarPenalti(3)">Direita</button><p id="msgPen"></p></div>
+<div id="pesca" class="jogo"><div style="font-size:60px">🎣</div><button class="btnG" onclick="jogarPesca()">Pescar - 20</button><p id="msgPesca"></p></div>
+<div id="roda" class="jogo"><div id="rodaFace" style="font-size:80px">🎡</div><button class="btnG" onclick="girarRoda()">Girar Roda - 20</button><p id="msgRoda"></p></div>
+<div id="bingo" class="jogo"><div id="bingoNums" style="font-size:35px;letter-spacing:5px">? ? ?</div><button class="btnG" onclick="jogarBingo()">Sortear Bingo - 20</button><p id="msgBingo">Se sair 3 iguais ganha 200!</p></div>
+
 <script>
-let saldo=100;
-function jogar(){
-let ganho=Math.floor(Math.random()*50);
-saldo+=ganho;
-document.getElementById('moedas').innerHTML='🪙 '+saldo;
-document.getElementById('pontos').innerHTML=saldo;
-document.getElementById('msg').innerHTML='Você ganhou +'+ganho+' moedas virtuais! 🎉';
-}
+let saldo=1000;
+function atualiza(){document.getElementById('saldo').innerHTML=saldo;}
+function mostra(id,btn){document.querySelectorAll('.jogo').forEach(d=>d.classList.remove('ativo'));document.getElementById(id).classList.add('ativo');document.querySelectorAll('.menu button').forEach(b=>b.classList.remove('ativo'));btn.classList.add('ativo');}
+let frutas=['🍒','🍋','⭐','🍇','💎','7️⃣'];
+function girarRoleta(){if(saldo<10)return alert('Sem saldo');saldo-=10;atualiza();let c=0;let it=setInterval(()=>{document.getElementById('s1').innerHTML=frutas[Math.floor(Math.random()*6)];document.getElementById('s2').innerHTML=frutas[Math.floor(Math.random()*6)];document.getElementById('s3').innerHTML=frutas[Math.floor(Math.random()*6)];c++;if(c>12){clearInterval(it);let a=document.getElementById('s1').innerHTML,b=document.getElementById('s2').innerHTML,cc=document.getElementById('s3').innerHTML;let g=0;if(a==b&&b==cc){g=a=='7️⃣'?200:50;document.getElementById('msgR').innerHTML='JACKPOT +'+g;}else if(a==b||b==cc||a==cc){g=20;document.getElementById('msgR').innerHTML='Dupla +20';}else{document.getElementById('msgR').innerHTML='Perdeu';}saldo+=g;atualiza();}},80);}
+function iniciarMines(){if(saldo<20)return alert('Sem saldo');saldo-=20;atualiza();let bp=Math.floor(Math.random()*25);let grid=document.getElementById('gridMines');grid.innerHTML='';for(let i=0;i<25;i++){let btn=document.createElement('button');btn.innerHTML='?';btn.onclick=function(){if(i==bp){btn.innerHTML='💣';document.getElementById('msgM').innerHTML='BOOM!';}else{btn.innerHTML='💎';btn.style.background='#00aa00';saldo+=10;atualiza();document.getElementById('msgM').innerHTML='+10!';}};grid.appendChild(btn);}}
+let crashVal=1,crashTimer=null,crashApostado=false;
+function iniciarCrash(){if(crashApostado)return;if(saldo<20)return alert('Sem saldo');saldo-=20;atualiza();crashApostado=true;crashVal=1;crashTimer=setInterval(()=>{crashVal+=0.1+Math.random()*0.2;document.getElementById('mult').innerHTML=crashVal.toFixed(2)+'x';if(Math.random()<0.08){clearInterval(crashTimer);crashApostado=false;document.getElementById('foguete').innerHTML='💥';document.getElementById('msgC').innerHTML='EXPLODIU!';setTimeout(()=>document.getElementById('foguete').innerHTML='🚀',1500);}},300);}
+function pararCrash(){if(!crashApostado)return;clearInterval(crashTimer);crashApostado=false;let ganho=Math.floor(20*crashVal);saldo+=ganho;atualiza();document.getElementById('msgC').innerHTML='Ganhou '+ganho;}
+function jogarDado(tipo){if(saldo<20)return alert('Sem saldo');saldo-=20;let n=Math.floor(Math.random()*6)+1;let faces=['⚀','⚁','⚂','⚃','⚄','⚅'];document.getElementById('dadoFace').innerHTML=faces[n-1];let ehPar=n%2==0;if((tipo=='par'&&ehPar)||(tipo=='impar'&&!ehPar)){saldo+=40;document.getElementById('msgD').innerHTML='Saiu '+n+' +40!';}else{document.getElementById('msgD').innerHTML='Saiu '+n+' perdeu';}atualiza();}
+function jogarCarta(){if(saldo<20)return alert('Sem saldo');saldo-=20;let v=Math.floor(Math.random()*13)+1;let p=Math.floor(Math.random()*13)+1;document.getElementById('cartaVoce').innerHTML=v;document.getElementById('cartaPC').innerHTML=p;if(v>p){saldo+=40;document.getElementById('msgCarta').innerHTML='GANHOU +40!';}else if(v==p){saldo+=20;document.getElementById('msgCarta').innerHTML='Empate';}else{document.getElementById('msgCarta').innerHTML='Perdeu';}atualiza();}
+function jogarCoroa(e){if(saldo<20)return alert('Sem saldo');saldo-=20;let r=Math.random()<0.5?'cara':'coroa';document.getElementById('moedaFace').innerHTML=r=='cara'?'👦':'👑';if(r==e){saldo+=40;document.getElementById('msgCoroa').innerHTML='GANHOU +40!';}else{document.getElementById('msgCoroa').innerHTML='Deu '+r+' perdeu';}atualiza();}
+function apostarCavalo(escolha){if(saldo<20)return alert('Sem saldo');saldo-=20;atualiza();let pos=[0,0,0];let it=setInterval(()=>{for(let i=0;i<3;i++){pos[i]+=Math.random()*20;document.getElementById('cav'+(i+1)).style.marginLeft=pos[i]+'px';}if(Math.max(...pos)>220){clearInterval(it);let win=pos.indexOf(Math.max(...pos))+1;if(win==escolha){saldo+=60;document.getElementById('msgCav').innerHTML='Ganhou +60!';}else{document.getElementById('msgCav').innerHTML='Cavalo '+win+' ganhou';}atualiza();setTimeout(()=>{for(let i=0;i<3;i++)document.getElementById('cav'+(i+1)).style.marginLeft='0px';},2000);}},150);}
+let bjV=0,bjP=0;
+function iniciarBJ(){if(saldo<20)return alert('Sem saldo');saldo-=20;atualiza();bjV=Math.floor(Math.random()*10)+2;bjP=Math.floor(Math.random()*10)+2;document.getElementById('bjVoce').innerHTML=bjV;document.getElementById('bjPC').innerHTML='?';document.getElementById('msgBJ').innerHTML='Pede ou para?';}
+function pedirCarta(){bjV+=Math.floor(Math.random()*10)+1;document.getElementById('bjVoce').innerHTML=bjV;if(bjV>21)document.getElementById('msgBJ').innerHTML='ESTOUROU!';else if(bjV==21){saldo+=60;atualiza();document.getElementById('msgBJ').innerHTML='21! +60!';}}
+function pararBJ(){document.getElementById('bjPC').innerHTML=bjP;if(bjP>bjV&&bjP<=21)document.getElementById('msgBJ').innerHTML='PC '+bjP+' ganhou';else if(bjV>bjP){saldo+=40;atualiza();document.getElementById('msgBJ').innerHTML='GANHOU +40!';}else{document.getElementById('msgBJ').innerHTML='Empate';saldo+=20;atualiza();}}
+function jogarNum(n){if(saldo<20)return alert('Sem saldo');saldo-=20;let s=Math.floor(Math.random()*5)+1;if(n==s){saldo+=100;document.getElementById('msgNum').innerHTML='ACERTOU +100!';}else{document.getElementById('msgNum').innerHTML='Saiu '+s; }atualiza();}
+function iniciarBomba(){if(saldo<20)return alert('Sem saldo');saldo-=20;atualiza();let bb=Math.floor(Math.random()*9);let grid=document.getElementById('gridBomba');grid.innerHTML='';for(let i=0;i<9;i++){let b=document.createElement('button');b.innerHTML='?';b.onclick=()=>{if(i==bb){b.innerHTML='💣';document.getElementById('msgBomba').innerHTML='BOOM!';}else{b.innerHTML='✅';b.style.background='green';saldo+=15;atualiza();document.getElementById('msgBomba').innerHTML='+15!';}};grid.appendChild(b);}}
+function jogarPlinko(){if(saldo<20)return alert('Sem saldo');saldo-=20;let pr=[10,50,100,50,10];let g=pr[Math.floor(Math.random()*5)];saldo+=g;document.getElementById('msgPlinko').innerHTML='Caiu em '+g+'! +'+g;atualiza();}
+function jogarPenalti(e){if(saldo<20)return alert('Sem saldo');saldo-=20;let g=Math.floor(Math.random()*3)+1;if(e==g){document.getElementById('msgPen').innerHTML='GOLEIRO PEGOU! Perdeu';}else{saldo+=40;document.getElementById('msgPen').innerHTML='GOOOL! +40!';}atualiza();}
+function jogarPesca(){if(saldo<20)return alert('Sem saldo');saldo-=20;let peixes=['🐟 +10','🐠 +20','🐡 +5','🦈 +100 JACKPOT!','👢 0 Perdeu'];let p=peixes[Math.floor(Math.random()*peixes.length)];let val=parseInt(p.split('+')[1])||0;saldo+=val;document.getElementById('msgPesca').innerHTML='Pescou: '+p;atualiza();}
+function girarRoda(){if(saldo<20)return alert('Sem saldo');saldo-=20;let premios=[0,10,20,50,100,0,30];let g=premios[Math.floor(Math.random()*premios.length)];saldo+=g;document.getElementById('msgRoda').innerHTML=g==0?'Perdeu tudo':'Roda parou em +'+g;atualiza();}
+function jogarBingo(){if(saldo<20)return alert('Sem saldo');saldo-=20;let a=Math.floor(Math.random()*9)+1,b=Math.floor(Math.random()*9)+1,c=Math.floor(Math.random()*9)+1;document.getElementById('bingoNums').innerHTML=a+' '+b+' '+c;if(a==b&&b==c){saldo+=200;document.getElementById('msgBingo').innerHTML='BINGO! +200!';}else if(a==b||b==c||a==c){saldo+=30;document.getElementById('msgBingo').innerHTML='Dupla +30';}else{document.getElementById('msgBingo').innerHTML='Tenta de novo';}atualiza();}
 </script>
 </body>
   </html>
