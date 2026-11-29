@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEU JOGUINHO - São Borja</title>
+<style>
+body{background:#111;color:#fff;font-family:Arial;text-align:center;margin:0;padding:20px}
+h1{color:#ffcc00}
+#moedas{font-size:50px;color:#ffcc00;margin:20px}
+button{padding:20px 40px;font-size:22px;background:#ffcc00;border:none;border-radius:10px;font-weight:bold;cursor:pointer}
+#ranking{background:#222;padding:15px;border-radius:10px;margin-top:20px}
+</style>
+</head>
+<body>
+<h1>🎰 MEU JOGUINHO DA SORTE 🎰</h1>
+<p>Moedas virtuais - só diversão, sem dinheiro real!</p>
+<div id="moedas">🪙 100</div>
+<button onclick="jogar()">GIRAR E GANHAR</button>
+<p id="msg">Clica pra jogar!</p>
+
+<div id="ranking">
+<h3>🏆 RANKING SÃO BORJA</h3>
+<p>1º Nélio - 500 moedas</p>
+<p>2º Você - <span id="pontos">100</span> moedas</p>
+<p>3º Visitante - 50 moedas</p>
+</div>
+
+<script>
+let saldo=100;
+function jogar(){
+let ganho=Math.floor(Math.random()*50);
+saldo+=ganho;
+document.getElementById('moedas').innerHTML='🪙 '+saldo;
+document.getElementById('pontos').innerHTML=saldo;
+document.getElementById('msg').innerHTML='Você ganhou +'+ganho+' moedas virtuais! 🎉';
+}
+</script>
+</body>
+  </html>
